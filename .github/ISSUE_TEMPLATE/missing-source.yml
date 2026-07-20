@@ -1,0 +1,10 @@
+name: Missing source
+description: Supply primary evidence or independent corroboration
+body:
+  - type: input
+    id: source
+    attributes: {label: Source or archive URL}
+    validations: {required: true}
+  - type: textarea
+    id: provenance
+    attributes: {label: Publisher, date, event, and relevance}

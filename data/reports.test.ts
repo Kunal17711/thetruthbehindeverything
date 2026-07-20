@@ -1,0 +1,2 @@
+import {describe,expect,it} from "vitest";import {reports,getReportMetrics,getSiteMetrics} from "./reports";import {reportSchema} from "../lib/content-schema";
+describe("report content",()=>{it("validates every published report",()=>{for(const report of reports)expect(()=>reportSchema.parse(report)).not.toThrow()});it("calculates source counts from records",()=>{for(const report of reports)expect(getReportMetrics(report).sourceCount).toBe(report.sources.length)});it("uses real site totals",()=>{expect(getSiteMetrics().investigations).toBe(reports.length)})});

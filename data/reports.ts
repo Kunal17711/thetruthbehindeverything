@@ -45,6 +45,71 @@ export type Report = {
   sources: Source[];
 };
 
+export const reportTopics: Record<string, { slug: string; label: string; description: string }> = {
+  "cjp-neet-protest-core-claims": {
+    slug: "cjp",
+    label: "CJP & NEET",
+    description: "Origins, exam-accountability demands, protest evolution, and attribution boundaries."
+  },
+  "article-370-at-cjp-stage": {
+    slug: "article-370",
+    label: "Article 370",
+    description: "Legal background and the difference between an event-stage statement and an official demand."
+  },
+  "sonam-wangchuk-ram-sita-analogy": {
+    slug: "sonam-wangchuk",
+    label: "Sonam Wangchuk",
+    description: "The authentic wording, its Ladakh referent, and competing interpretations."
+  },
+  "muslim-jail-statement": {
+    slug: "cjp",
+    label: "Sensitive claims",
+    description: "A primary-source-first protocol for religion-related viral statements."
+  },
+  "rss-contributions-and-controversies": {
+    slug: "rss",
+    label: "RSS",
+    description: "Documented activity, institutional influence, criticism, and unresolved historical claims."
+  }
+};
+
+export function getReportMetrics(report: Report) {
+  const words = [
+    report.summary,
+    report.claim,
+    report.finding,
+    report.whyItMatters,
+    ...report.sections.flatMap((section) => section.paragraphs)
+  ].join(" ").split(/\s+/).length;
+
+  return {
+    sourceCount: report.sources.length,
+    primaryCount: report.sources.filter((source) =>
+      ["primary", "official"].includes(source.type)
+    ).length,
+    readingMinutes: Math.max(3, Math.ceil(words / 210)),
+    sectionCount: report.sections.length
+  };
+}
+
+export function getSiteMetrics() {
+  const sources = reports.flatMap((report) => report.sources);
+  return {
+    investigations: reports.length,
+    claims: reports.length,
+    primarySources: sources.filter((source) =>
+      ["primary", "official"].includes(source.type)
+    ).length,
+    independentSources: sources.filter((source) =>
+      !["primary", "official"].includes(source.type)
+    ).length,
+    verified: reports.filter((report) => report.status === "verified").length,
+    unverified: reports.filter((report) => report.status === "unverified").length,
+    corrections: 0,
+    lastUpdated: reports[0]?.lastReviewed ?? "Not available"
+  };
+}
+
 export const reports: Report[] = [
   {
     slug: "cjp-neet-protest-core-claims",

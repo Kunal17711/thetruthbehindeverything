@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: The Truth Behind Everything
+message: "Please cite the repository and the specific investigation version used."
+type: software
+authors:
+  - name: Kunal Builds
+    alias: iiblamekunal
+repository-code: "https://github.com/Kunal17711/thetruthbehindeverything"
+url: "https://www.instagram.com/iiblamekunal/"
+license: MIT

@@ -28,6 +28,7 @@ const rules = [
 export default function MethodologyPage() {
   return (
     <div className="shell reportPage">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Methodology" }]} />
       <header className="reportHeader narrow">
         <p className="eyebrow">Editorial constitution</p>
         <h1>How a claim earns a verdict</h1>
@@ -59,3 +60,11 @@ export default function MethodologyPage() {
     </div>
   );
 }
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+export const metadata: Metadata = {
+  title: "Research methodology",
+  description: "Source hierarchy, two-source rule, attribution ladder, verdict definitions, and correction safeguards.",
+  alternates: { canonical: "/methodology" }
+};

@@ -1,0 +1,11 @@
+name: Correction
+description: Report a documented factual, context, attribution, or licence error
+body:
+  - type: input
+    id: report
+    attributes: {label: Report URL}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Error and supporting evidence}
+    validations: {required: true}

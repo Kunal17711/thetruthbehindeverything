@@ -1,0 +1,10 @@
+name: New claim
+description: Propose a public claim for evidence review
+body:
+  - type: textarea
+    id: claim
+    attributes: {label: Exact claim}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Original source URL}

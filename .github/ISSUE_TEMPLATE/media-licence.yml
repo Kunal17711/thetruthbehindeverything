@@ -1,0 +1,10 @@
+name: Media licence
+description: Document media ownership and reuse terms
+body:
+  - type: input
+    id: media
+    attributes: {label: Media URL}
+    validations: {required: true}
+  - type: textarea
+    id: licence
+    attributes: {label: Creator, source, licence, and usage note}

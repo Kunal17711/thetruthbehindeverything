@@ -1,8 +1,10 @@
 # The Truth Behind Everything
 
-An open-source, evidence-first research and fact-checking website by **Kunal**.
+An open-source, evidence-first research and fact-checking website created and maintained by **Kunal Builds**.
 
 Instagram: [@iiblamekunal](https://www.instagram.com/iiblamekunal/)
+
+The publication includes a light-first visual investigation design, transparent source registers, evidence maps, attribution ladders, repository-derived statistics, topic hubs, public corrections, structured metadata, sitemap, RSS, and Open Graph support.
 
 The project examines public statements, protest movements, institutions, political narratives, historical claims, and media framing. It is designed to criticise claims strongly without promoting hatred against any religion or community.
 
@@ -14,6 +16,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+Before publishing, run `npm run lint`, `npm run test`, `npm run seo:audit`, and `npm run build`. Set `NEXT_PUBLIC_SITE_URL` to the final public origin. Optional search-engine verification values are read from environment variables; no tracking is enabled by default.
 
 ## Editorial rule
 
